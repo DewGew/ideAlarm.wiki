@@ -59,7 +59,7 @@ wget -nc -O ~/domoticz/scripts/dzVents/scripts/ideAlarmConfig.lua https://github
 Edit the Configuration File
 ---------------------------
 
-Make your changes to the configuration file. See [Configuration](./02-Configuration.md).
+Make your changes to the configuration file. See [Configuration](./02-Configuration).
 
 Copy and paste your configuration file into the form on codepad
 to verify that it has the correct LUA syntax. Select "Lua" and mark
