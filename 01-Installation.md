@@ -104,4 +104,4 @@ wget -O ~/domoticz/scripts/dzVents/scripts/ideAlarm.lua https://github.com/dewge
 ideAlarm Configuration
 ----------------------
 
-Proceed with the [Configuration](./02-Configuration.md).
+Proceed with the [Configuration](./02-Configuration).
