@@ -55,16 +55,17 @@ Below is an example of an alarm zone. (It's not the complete configuration file)
   name='My Home',
   armingModeTextDevID=550,
   statusTextDevID=554,
+  entryDelay=15,
   exitDelay=20,
   alertDevices={'Siren', 'Garden Lights'},
   sensors = {
-    ['Entrance Door'] = {['class'] = SENSOR_CLASS_A, ['nag'] = true, ['nagTimeoutMins'] = 5, ['armWarn'] = true, ['entryDelay'] = 15, ['enabled'] = true},
-    ['Another Door'] = {['class'] = SENSOR_CLASS_A, ['nag'] = true, ['nagTimeoutMins'] = 5, ['armWarn'] = true, ['entryDelay'] = 0, ['enabled'] = true},
+    ['Entrance Door'] = {['class'] = SENSOR_CLASS_A, ['nag'] = true, ['nagTimeoutMins'] = 5, ['armWarn'] = true, ['enabled'] = true},
+    ['Another Door'] = {['class'] = SENSOR_CLASS_A, ['nag'] = true, ['nagTimeoutMins'] = 5, ['armWarn'] = true, ['enabled'] = true},
 
     -- enabled can be a boolean or a function as in the example below
     -- The sensor below will only trigger the alarm if
     -- "Master" is not at home and it's dark
-    ['Garden Shed Door'] = {['class'] = SENSOR_CLASS_A, ['nag'] = true, ['nagTimeoutMins'] = 5, ['armWarn'] = true, ['entryDelay'] = 0, ['enabled'] =
+    ['Garden Shed Door'] = {['class'] = SENSOR_CLASS_A, ['nag'] = true, ['nagTimeoutMins'] = 5, ['armWarn'] = true, ['enabled'] =
       function(domoticz)
         return (domoticz.devices('Master Present').state ~= 'On'
           and domoticz.time.isNightTime)
@@ -90,6 +91,10 @@ Below is an example of an alarm zone. (It's not the complete configuration file)
 + **statusTextDevID**:
     + *Required*
     + The Domoticz virtual text device idx that You created for this zone. Holds the zones event status.
+
++ **entryDelay**:
+    + *Required*
+    + Entry delay in seconds. Valid range: 0-999. Default setting: 15.
 
 + **exitDelay**:
     + *Required*
@@ -159,11 +164,6 @@ Sensors in the configuration file
     + *Boolean*
     + Can be set to false if you wish to exclude the sensor from being checked when arming a zone with tripped
       sensors. This setting will also affect if the sensor will be nagged about. Default value is true.
-
-+ **entryDelay**:
-    + *Required*
-    + *Boolean*
-    + Entry delay in seconds. Valid range: 0-999.
 
 + **enabled**:
     + *Boolean or Function*
